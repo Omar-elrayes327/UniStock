@@ -1,0 +1,247 @@
+services:
+  crdb-node1:
+    image: ${CRDB_IMAGE:-cockroachdb/cockroach:v23.1.28}
+    container_name: crdb-node1
+    hostname: crdb-node1
+    command: >
+      start
+      --insecure
+      --listen-addr=0.0.0.0:26257
+      --advertise-addr=crdb-node1:26257
+      --http-addr=0.0.0.0:8080
+      --join=crdb-node1:26257,crdb-node2:26257,crdb-node3:26257
+      --cache=${CRDB_CACHE:-256MiB}
+      --max-sql-memory=${CRDB_MAX_SQL_MEMORY:-256MiB}
+    ports:
+      - "26257:26257"
+      - "8080:8080"
+    volumes:
+      - crdb-data-1:/cockroach/cockroach-data
+    networks:
+      - crdb-net
+    mem_limit: ${CRDB_MEM_LIMIT:-1536m}
+    cpus: ${CRDB_CPUS:-1.0}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  crdb-node2:
+    image: ${CRDB_IMAGE:-cockroachdb/cockroach:v23.1.28}
+    container_name: crdb-node2
+    hostname: crdb-node2
+    command: >
+      start
+      --insecure
+      --listen-addr=0.0.0.0:26257
+      --advertise-addr=crdb-node2:26257
+      --http-addr=0.0.0.0:8080
+      --join=crdb-node1:26257,crdb-node2:26257,crdb-node3:26257
+      --cache=${CRDB_CACHE:-256MiB}
+      --max-sql-memory=${CRDB_MAX_SQL_MEMORY:-256MiB}
+    ports:
+      - "26258:26257"
+      - "8081:8080"
+    volumes:
+      - crdb-data-2:/cockroach/cockroach-data
+    networks:
+      - crdb-net
+    mem_limit: ${CRDB_MEM_LIMIT:-1536m}
+    cpus: ${CRDB_CPUS:-1.0}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  crdb-node3:
+    image: ${CRDB_IMAGE:-cockroachdb/cockroach:v23.1.28}
+    container_name: crdb-node3
+    hostname: crdb-node3
+    command: >
+      start
+      --insecure
+      --listen-addr=0.0.0.0:26257
+      --advertise-addr=crdb-node3:26257
+      --http-addr=0.0.0.0:8080
+      --join=crdb-node1:26257,crdb-node2:26257,crdb-node3:26257
+      --cache=${CRDB_CACHE:-256MiB}
+      --max-sql-memory=${CRDB_MAX_SQL_MEMORY:-256MiB}
+    ports:
+      - "26259:26257"
+      - "8082:8080"
+    volumes:
+      - crdb-data-3:/cockroach/cockroach-data
+    networks:
+      - crdb-net
+    mem_limit: ${CRDB_MEM_LIMIT:-1536m}
+    cpus: ${CRDB_CPUS:-1.0}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  crdb-node4:
+    image: ${CRDB_IMAGE:-cockroachdb/cockroach:v23.1.28}
+    container_name: crdb-node4
+    hostname: crdb-node4
+    command: >
+      start
+      --insecure
+      --listen-addr=0.0.0.0:26257
+      --advertise-addr=crdb-node4:26257
+      --http-addr=0.0.0.0:8080
+      --join=crdb-node1:26257,crdb-node2:26257,crdb-node3:26257
+      --cache=${CRDB_CACHE:-256MiB}
+      --max-sql-memory=${CRDB_MAX_SQL_MEMORY:-256MiB}
+    ports:
+      - "26260:26257"
+      - "8083:8080"
+    volumes:
+      - crdb-data-4:/cockroach/cockroach-data
+    networks:
+      - crdb-net
+    mem_limit: ${CRDB_MEM_LIMIT:-1536m}
+    cpus: ${CRDB_CPUS:-1.0}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  crdb-node5:
+    image: ${CRDB_IMAGE:-cockroachdb/cockroach:v23.1.28}
+    container_name: crdb-node5
+    hostname: crdb-node5
+    command: >
+      start
+      --insecure
+      --listen-addr=0.0.0.0:26257
+      --advertise-addr=crdb-node5:26257
+      --http-addr=0.0.0.0:8080
+      --join=crdb-node1:26257,crdb-node2:26257,crdb-node3:26257
+      --cache=${CRDB_CACHE:-256MiB}
+      --max-sql-memory=${CRDB_MAX_SQL_MEMORY:-256MiB}
+    ports:
+      - "26261:26257"
+      - "8084:8080"
+    volumes:
+      - crdb-data-5:/cockroach/cockroach-data
+    networks:
+      - crdb-net
+    mem_limit: ${CRDB_MEM_LIMIT:-1536m}
+    cpus: ${CRDB_CPUS:-1.0}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  crdb-node6:
+    image: ${CRDB_IMAGE:-cockroachdb/cockroach:v23.1.28}
+    container_name: crdb-node6
+    hostname: crdb-node6
+    command: >
+      start
+      --insecure
+      --listen-addr=0.0.0.0:26257
+      --advertise-addr=crdb-node6:26257
+      --http-addr=0.0.0.0:8080
+      --join=crdb-node1:26257,crdb-node2:26257,crdb-node3:26257
+      --cache=${CRDB_CACHE:-256MiB}
+      --max-sql-memory=${CRDB_MAX_SQL_MEMORY:-256MiB}
+    ports:
+      - "26262:26257"
+      - "8085:8080"
+    volumes:
+      - crdb-data-6:/cockroach/cockroach-data
+    networks:
+      - crdb-net
+    mem_limit: ${CRDB_MEM_LIMIT:-1536m}
+    cpus: ${CRDB_CPUS:-1.0}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  crdb-node7:
+    image: ${CRDB_IMAGE:-cockroachdb/cockroach:v23.1.28}
+    container_name: crdb-node7
+    hostname: crdb-node7
+    command: >
+      start
+      --insecure
+      --listen-addr=0.0.0.0:26257
+      --advertise-addr=crdb-node7:26257
+      --http-addr=0.0.0.0:8080
+      --join=crdb-node1:26257,crdb-node2:26257,crdb-node3:26257
+      --cache=${CRDB_CACHE:-256MiB}
+      --max-sql-memory=${CRDB_MAX_SQL_MEMORY:-256MiB}
+    ports:
+      - "26263:26257"
+      - "8086:8080"
+    volumes:
+      - crdb-data-7:/cockroach/cockroach-data
+    networks:
+      - crdb-net
+    mem_limit: ${CRDB_MEM_LIMIT:-1536m}
+    cpus: ${CRDB_CPUS:-1.0}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  crdb-node8:
+    image: ${CRDB_IMAGE:-cockroachdb/cockroach:v23.1.28}
+    container_name: crdb-node8
+    hostname: crdb-node8
+    command: >
+      start
+      --insecure
+      --listen-addr=0.0.0.0:26257
+      --advertise-addr=crdb-node8:26257
+      --http-addr=0.0.0.0:8080
+      --join=crdb-node1:26257,crdb-node2:26257,crdb-node3:26257
+      --cache=${CRDB_CACHE:-256MiB}
+      --max-sql-memory=${CRDB_MAX_SQL_MEMORY:-256MiB}
+    ports:
+      - "26264:26257"
+      - "8087:8080"
+    volumes:
+      - crdb-data-8:/cockroach/cockroach-data
+    networks:
+      - crdb-net
+    mem_limit: ${CRDB_MEM_LIMIT:-1536m}
+    cpus: ${CRDB_CPUS:-1.0}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  crdb-net:
+    driver: bridge
+    name: unistock-crdb-net
+
+volumes:
+  crdb-data-1:
+  crdb-data-2:
+  crdb-data-3:
+  crdb-data-4:
+  crdb-data-5:
+  crdb-data-6:
+  crdb-data-7:
+  crdb-data-8:
